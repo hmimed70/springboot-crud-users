@@ -5,7 +5,6 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-// Request DTO for creating/updating users
 public class UserRequest {
 
     @NotBlank(message = "Name is required")
@@ -21,10 +20,8 @@ public class UserRequest {
     @NotNull(message = "Role is required")
     private Role role;
 
-    // Default constructor
     public UserRequest() {}
 
-    // Constructor
     public UserRequest(String name, String email, String password, Role role) {
         this.name = name;
         this.email = email;
@@ -32,7 +29,6 @@ public class UserRequest {
         this.role = role;
     }
 
-    // Getters and Setters
     public String getName() {
         return name;
     }
@@ -65,5 +61,3 @@ public class UserRequest {
         this.role = role;
     }
 }
-
-// Response DTO for returning user data (without password)

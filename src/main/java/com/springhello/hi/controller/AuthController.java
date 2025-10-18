@@ -34,7 +34,7 @@ public class AuthController {
         SecurityContextHolder.getContext().setAuthentication(authentication);
         final User user = (User) authentication.getPrincipal();
         final String token = jwtUtil.generateToken(user);
-        //odgofj
+
         return ResponseEntity.ok(new LoginResponse(token, user.getRole()));
     }
 }
