@@ -1,6 +1,6 @@
 # Maven target
 target/
-.mvn/wrapper/maven-wrapper.jar
+backend/.mvn/wrapper/maven-wrapper.jar
 
 # Include main and test target folders contents
 !**/src/main/**/target/
@@ -9,7 +9,7 @@ target/
 !**/src/test/**/target/**
 
 # IDE files
-.idea
+backend/.idea
 *.iws
 *.iml
 *.ipr
