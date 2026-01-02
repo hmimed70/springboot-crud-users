@@ -1,0 +1,13 @@
+<div class="max-w-md mx-auto mt-10 p-6 bg-white shadow rounded-lg">
+  <h2 class="text-2xl font-bold mb-4 text-center">My Profile</h2>
+
+  <div *ngIf="user; else loading">
+    <p><span class="font-semibold">ID:</span> {{ user.id }}</p>
+    <p><span class="font-semibold">Name:</span> {{ user.name }}</p>
+    <p><span class="font-semibold">Email:</span> {{ user.email }}</p>
+  </div>
+
+  <ng-template #loading>
+    <p class="text-gray-500 text-center">Loading profile...</p>
+  </ng-template>
+</div>
