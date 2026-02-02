@@ -11,6 +11,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -25,16 +27,27 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
-        final Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        loginRequest.getUsername(),
-                        loginRequest.getPassword()
-                )
-        );
-        SecurityContextHolder.getContext().setAuthentication(authentication);
-        final User user = (User) authentication.getPrincipal();
-        final String token = jwtUtil.generateToken(user);
+        try {
+            Authentication authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(
+                            loginRequest.username(),
+                            loginRequest.password()
+                    )
+            );
 
-        return ResponseEntity.ok(new LoginResponse(token, user.getRole()));
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+            User user = (User) authentication.getPrincipal();
+            String token = jwtUtil.generateToken(user);
+
+            return ResponseEntity.ok(new LoginResponse(token, user.getRole()));
+
+        } catch (Exception ex) {
+            System.out.println(ex);
+            // Here we handle BadCredenstialsException and other authentication exceptions
+            return ResponseEntity
+                    .status(401)
+                    .body(Map.of("error", "Invalid email or password"));
+        }
     }
+
 }

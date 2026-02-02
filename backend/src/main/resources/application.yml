@@ -1,0 +1,25 @@
+# App configuration
+spring:
+  application:
+    name: hi
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/hi_spring
+    username: postgres
+    password: hmimed
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update  # options: create | update | validate | none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# JWT configuration
+jwt:
+  secret: yourSecretKeyHerefoidjgiofhoigjgiojgijioghjhgoigjoghijgoidlspfkdgpothjyotpujoipghj66d1f26df16dg16fd1gd6f1d26gf2g6f2d6g2f6gifshdfiogdhgi
+  expiration: 3600000
+server:
+  port: 8081

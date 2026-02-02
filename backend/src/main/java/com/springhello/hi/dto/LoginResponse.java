@@ -1,32 +1,11 @@
 package com.springhello.hi.dto;
-
 import com.springhello.hi.entity.Role;
+import jakarta.validation.constraints.NotBlank;
 
-public class LoginResponse {
+public record LoginResponse(
+        @NotBlank(message = "Token is required")
+        String Token,
 
-    private String token;
-    private Role role;
-    public LoginResponse() {
-    }
-
-    public LoginResponse(String token, Role role) {
-        this.token = token;
-        this.role = role;
-    }
-
-    public String getToken() {
-        return token;
-    }
-
-    public void setToken(String token) {
-        this.token = token;
-    }
-
-    public Role getRole() {
-        return role;
-    }
-
-    public void setRole(Role role) {
-        this.role = role;
-    }
-}
+        @NotBlank(message = "Role is required")
+        Role role
+) {}
