@@ -1,6 +1,5 @@
 
 services:
-
   postgres:
     image: postgres:16
     container_name: postgres_spring
@@ -57,22 +56,22 @@ services:
     networks:
       - app-network
 
-springboot-app:
-  image: springboot-crud-users:latest
-  container_name: springboot-crud-users
-  restart: unless-stopped
-  build:
-    context: .
-    dockerfile: Dockerfile
-  ports:
-    - "8081:8080"
-  depends_on:
-    postgres:
-      condition: service_healthy
-    keycloak:
-      condition: service_started
-  networks:
-    - app-network
+  springboot-app:
+    image: springboot-crud-users:latest
+    container_name: springboot-crud-users
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    networks:
+      - app-network
 
 volumes:
   pgdata:
